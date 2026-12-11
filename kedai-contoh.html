@@ -41,6 +41,11 @@ footer{color:var(--muted);font-size:.85rem;padding:18px 0;border-top:1px solid v
 .hero-world.little{--world-color:#ffafdc}.hero-world.mastery{--world-color:#ffd579}
 @media(min-width:761px){.hero-worlds{inset:56px -2% 29px 34%}.hero .top{position:relative;z-index:2}.hero .top a{padding:7px 12px;background:#11152dcf;border-radius:9px}}
 @media(max-width:760px){.hero:before{background:linear-gradient(180deg,#101229 5%,#101229e0 43%,#10122912 62%,transparent 84%,#0a0c20)}.hero-worlds{inset:auto 0 29px 0;height:235px;gap:5px;transform:none;padding:0 9px}.hero-world img,.hero-world span{transform:none}.hero-world span{font-size:.61rem;right:5px;bottom:4px;padding:3px 4px;max-width:calc(100% - 10px)}.hero-copy{padding-bottom:275px}}
+
+.shop-owner{font-size:.86rem;font-weight:850;letter-spacing:.025em;color:#9af5d3;margin:0 0 10px!important;overflow-wrap:anywhere}
+.shop-builder,.shop-error{width:min(760px,calc(100% - 32px));margin:28px auto;padding:clamp(16px,5vw,32px);border:1px solid #59567f;background:#181b3b;border-radius:22px}
+.shop-builder h2{margin:0;line-height:1.1;font-size:clamp(1.8rem,5vw,2.5rem)}.shop-builder p,.shop-error p{color:#e0ddf3}.shop-builder label{display:block;font-weight:830;margin:0 0 14px}.shop-builder input{display:block;width:100%;min-height:46px;margin:5px 0 0;padding:9px 12px;border:1px solid #8884af;border-radius:10px;background:#0e1028;color:#fff;font:inherit}.shop-builder input:focus-visible{outline:2px solid #ffd572;outline-offset:2px}
+.shop-builder .btn{cursor:pointer;border:0}.shop-builder .secondary{border:1px solid #a29cca}.shop-builder .hero-actions{margin:15px 0}.shop-builder [role=status]{min-height:1.4em;color:#a9ffd9;margin:.7em 0 0}.shop-builder [role=alert]{color:#ffb5bb}.builder-return{display:inline-block;margin-bottom:15px}
 </style></head>
 <body>
 <header class="hero">
@@ -51,8 +56,28 @@ footer{color:var(--muted);font-size:.85rem;padding:18px 0;border-top:1px solid v
   <div class="hero-world mastery"><img src="https://aimanedubiz.github.io/edu-kidz-english-mastery-adventure-promotion/assets/robot.webp" alt="" width="480" height="260"><span>English Mastery Adventure</span></div>
 </div>
 <div class="wrap"><div class="top"><div class="brand"><img src="https://platform-bcl.bsb-cdn.com/media/2026/11/inline-image-Cmidgg1E-6b0ccfd05c373.webp" width="54" height="54" alt="">EDU KIDZ GENIUS HEROES</div><a href="#pilih">Lihat koleksi ↓</a></div>
-<div class="hero-copy"><h1>Empat dunia.<br><span>Misi anak bermula di sini.</span></h1><p>Bina robot, terokai mini games atau cabar diri dengan Matematik. Pilih permainan yang sesuai dengan umur dan tahun sekolah anak.</p><div class="hero-actions"><a class="btn" href="#teroka">Teroka dunia permainan ↓</a><a class="btn secondary" href="https://aimanedubiz.github.io/EDU-KIDZ-/misi-nombor-percuma.html" target="_blank" rel="noopener">Cuba Misi Nombor</a></div></div></div></header>
+<div class="hero-copy"><p class="shop-owner" id="shop-owner" hidden></p><h1>Empat dunia.<br><span>Misi anak bermula di sini.</span></h1><p>Bina robot, terokai mini games atau cabar diri dengan Matematik. Pilih permainan yang sesuai dengan umur dan tahun sekolah anak.</p><div class="hero-actions"><a class="btn" href="#teroka">Teroka dunia permainan ↓</a><a class="btn secondary" href="https://aimanedubiz.github.io/EDU-KIDZ-/misi-nombor-percuma.html" target="_blank" rel="noopener">Cuba Misi Nombor</a></div></div></div></header>
 <main>
+<section class="shop-builder" id="shop-builder" hidden aria-labelledby="builder-title">
+<a class="builder-return" href="kedai-contoh.html">← Lihat kedai contoh</a>
+<h2 id="builder-title">Bina Kedai Affiliate</h2>
+<p>Masukkan nama kedai dan pautan BCL sendiri bagi setiap produk. Semak hasil dahulu sebelum berkongsi.</p>
+<form id="shop-form">
+<label>Nama kedai<input id="shop-name" name="name" maxlength="64" required placeholder="Contoh: Kedai EDU KIDZ Cikgu Aiman"></label>
+<label>Matematik Edisi BM<input name="bm" type="url" maxlength="1500" required placeholder="https://…"></label>
+<label>Matematik English Edition (DLP)<input name="dlp" type="url" maxlength="1500" required placeholder="https://…"></label>
+<label>Little Adventures<input name="little" type="url" maxlength="1500" required placeholder="https://…"></label>
+<label>English Mastery Adventure<input name="mastery" type="url" maxlength="1500" required placeholder="https://…"></label>
+<p id="builder-error" role="alert" hidden></p>
+<div class="hero-actions"><button class="btn" type="submit">Jana Pautan Kedai</button><button class="btn secondary" id="fill-example" type="button">Isi Pautan Contoh BCL</button></div>
+</form>
+<div id="shop-result" hidden>
+<label>Pautan untuk dikongsi<input id="shop-url" readonly></label>
+<div class="hero-actions"><button id="copy-shop" type="button" class="btn">Salin Pautan</button><a id="open-shop" class="btn secondary" target="_blank" rel="noopener">Buka Pratonton ↗</a></div>
+<p id="shop-status" role="status"></p>
+</div>
+</section>
+<section class="shop-error" id="shop-error" hidden><h2>Pautan kedai tidak lengkap</h2><p>Minta affiliate hantar semula pautan kedai yang lengkap.</p><a href="kedai-contoh.html">Buka kedai contoh →</a></section>
 <section class="spotlight" id="teroka" aria-label="Pratonton dunia permainan" hidden>
 <nav aria-label="Pilih produk untuk dipratonton">
 <button type="button" class="world-choice" data-world="0" style="--world-accent:#8af3cc" aria-pressed="false">Matematik BM</button>
@@ -71,7 +96,7 @@ footer{color:var(--muted);font-size:.85rem;padding:18px 0;border-top:1px solid v
 <article class="card" data-group="sekolah" style="--accent:#b4b7ff"><div class="visual mira"><img src="https://aimanedubiz.github.io/EDU-KIDZ-/assets/math-heroes/mira.jpg" alt="" loading="lazy"><span class="age">YEAR 1–6 · DLP</span></div><div class="body"><h3>Matematik English Edition</h3><p>Biasakan anak dengan istilah dan arahan Matematik dalam British English.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/edu-kidz-math-heroes-english-edition" aria-label="Lihat pakej Matematik English Edition">Lihat Pakej →</a><a class="btn secondary" href="https://aimanedubiz.github.io/EDU-KIDZ-ENGLISH-EDITION/games/tahun-1/t1_sub1.html" target="_blank" rel="noopener" aria-label="Cuba sampel Matematik English Edition, Year 1">Cuba Percuma</a></div></div></article>
 <article class="card" data-group="kecil" style="--accent:#ffafdc"><div class="visual scene"><img src="https://aimanedubiz.github.io/little-adventure-50-games-promotion/assets/scenes/balloon.webp" alt="" loading="lazy"><span class="age">UMUR 4–7 TAHUN</span></div><div class="body"><h3>Little Adventures</h3><p>Pilih daripada 50 mini games dalam Bahasa Melayu dan English.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/little-adventures-50-mini-games" aria-label="Lihat pakej Little Adventures">Lihat Pakej →</a><a class="btn secondary" href="https://aimanedubiz.github.io/little-adventure-50-games-promotion/" target="_blank" rel="noopener" aria-label="Cuba sampel Little Adventures">Cuba Percuma</a></div></div></article>
 <article class="card" data-group="kecil" style="--accent:#ffd579"><div class="visual game"><img src="https://aimanedubiz.github.io/edu-kidz-english-mastery-adventure-promotion/ema-robot-galeri.svg" alt="" loading="lazy"><span class="age">UMUR 4–7 TAHUN</span></div><div class="body"><h3>English Mastery Adventure</h3><p>Dengar arahan dalam English, bina BOLT dan terokai 30 misi.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/edu-kidz-english-mastery-adventure" aria-label="Lihat pakej English Mastery Adventure">Lihat Pakej →</a><a class="btn secondary" href="https://aimanedubiz.github.io/edu-kidz-english-mastery-adventure-promotion/" target="_blank" rel="noopener" aria-label="Cuba sampel English Mastery Adventure">Cuba Percuma</a></div></div></article>
-</div></section></main><footer><div class="wrap">owned by EDU KIDZ GENIUS HEROES</div></footer>
+</div></section></main><footer><div class="wrap">owned by EDU KIDZ GENIUS HEROES <span id="builder-entry"> · <a href="?bina=1">Bina Kedai Affiliate</a></span></div></footer>
 <script>
 const filters = document.querySelector('.filters');
 const cards = document.querySelectorAll('.card');
@@ -101,7 +126,7 @@ function showWorld(index) {
   scene.querySelector('h2').textContent = product;
   scene.querySelector('.world-description').textContent = card.querySelector('.body p').textContent;
   visual.src = card.querySelector('img').src;
-  saleLink.href = card.querySelector('.actions a').href;
+  saleLink.setAttribute('href', card.querySelector('.actions a').getAttribute('href'));
   saleLink.setAttribute('aria-label', 'Lihat pakej ' + product);
   demoLink.hidden = !demo;
   if (demo) {
@@ -120,4 +145,96 @@ for (const [index, button] of worldButtons.entries()) {
 }
 showWorld(3);
 spotlight.hidden = false;
+
+const builder = document.querySelector('#shop-builder');
+const shopForm = document.querySelector('#shop-form');
+const shopResult = document.querySelector('#shop-result');
+const errorText = document.querySelector('#builder-error');
+const shopStatus = document.querySelector('#shop-status');
+const shopUrl = document.querySelector('#shop-url');
+const fields = ['bm','dlp','little','mastery'];
+const productLinks = Array.from(cards, card => card.querySelector('.actions a'));
+const exampleLinks = productLinks.map(link => link.getAttribute('href'));
+const builderMode = new URLSearchParams(location.search).get('bina') === '1';
+const shared = new URLSearchParams(location.hash.slice(1));
+
+function validateLink(value) {
+  if (typeof value !== 'string' || value.length > 1500 || /\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port
+      && (url.hostname === 'bcl.my' || url.hostname.endsWith('.bcl.my'));
+  } catch {
+    return false;
+  }
+}
+function hideStore() {
+  document.querySelector('.hero').hidden = true;
+  spotlight.hidden = true;
+  document.querySelector('.catalog').hidden = true;
+}
+if (builderMode) {
+  hideStore();
+  builder.hidden = false;
+  document.querySelector('#builder-entry').hidden = true;
+  document.title = 'Bina Kedai Affiliate | EDU KIDZ GENIUS HEROES';
+} else if (shared.has('kedai')) {
+  const name = (shared.get('kedai') || '').trim();
+  const links = fields.map(field => shared.get(field));
+  if (!name || name.length > 64 || !links.every(validateLink)) {
+    hideStore();
+    document.querySelector('#shop-error').hidden = false;
+  } else {
+    const owner = document.querySelector('#shop-owner');
+    owner.textContent = name;
+    owner.hidden = false;
+    document.title = name + ' | EDU KIDZ GENIUS HEROES';
+    productLinks.forEach((link,index) => link.setAttribute('href',links[index]));
+    showWorld(3);
+  }
+  document.querySelector('#builder-entry').hidden = true;
+}
+shopForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const formData = new FormData(shopForm);
+  const name = formData.get('name').trim();
+  const links = fields.map(field => formData.get(field).trim());
+  const invalid = links.findIndex(link => !validateLink(link));
+  if (!name || invalid !== -1) {
+    errorText.textContent = !name ? 'Masukkan nama kedai.' : 'Gunakan pautan HTTPS daripada bcl.my atau subdomainnya untuk ' + cards[invalid].querySelector('h3').textContent + '.';
+    errorText.hidden = false;
+    shopResult.hidden = true;
+    return;
+  }
+  const url = new URL(location.href);
+  url.search = '';
+  const data = new URLSearchParams();
+  data.set('kedai',name);
+  fields.forEach((field,index) => data.set(field,links[index]));
+  url.hash = data.toString();
+  shopUrl.value = url.href;
+  document.querySelector('#open-shop').href = url.href;
+  errorText.hidden = true;
+  shopStatus.textContent = '';
+  shopResult.hidden = false;
+});
+shopForm.addEventListener('input', () => {
+  errorText.hidden = true;
+  shopResult.hidden = true;
+});
+document.querySelector('#fill-example').addEventListener('click', () => {
+  if (!shopForm.elements.namedItem('name').value.trim()) shopForm.elements.namedItem('name').value = 'Kedai Contoh EDU KIDZ';
+  fields.forEach((field,index) => { if (!shopForm.elements.namedItem(field).value.trim()) shopForm.elements.namedItem(field).value = exampleLinks[index]; });
+  errorText.hidden = true;
+  shopResult.hidden = true;
+});
+document.querySelector('#copy-shop').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(shopUrl.value);
+    shopStatus.textContent = 'Pautan kedai disalin.';
+  } catch {
+    shopUrl.select();
+    shopStatus.textContent = 'Pautan dipilih. Salin daripada kotak di atas.';
+  }
+});
 </script></body></html>
