@@ -157,6 +157,29 @@ const productLinks = Array.from(cards, card => card.querySelector('.actions a'))
 const exampleLinks = productLinks.map(link => link.getAttribute('href'));
 const builderMode = new URLSearchParams(location.search).get('bina') === '1';
 const shared = new URLSearchParams(location.hash.slice(1));
+const ownerName = 'Edu Kidz Genius Heroes Owner Shop';
+const ownerMode = new URLSearchParams(location.search).get('owner') === '1';
+const compactFields = ['a','b','c','d'];
+const merchantRoot = 'https://edukidzmathheroes.bcl.my/';
+const bclRoot = 'https://bcl.my/';
+
+function packLink(link,index) {
+  const example = exampleLinks[index];
+  if (link === example) return '';
+  if (link.startsWith(example + '?') || link.startsWith(example + '#')) return link.slice(example.length);
+  if (link.startsWith(merchantRoot)) return 'm' + link.slice(merchantRoot.length);
+  if (link.startsWith(bclRoot)) return 'b' + link.slice(bclRoot.length);
+  return 'u' + link;
+}
+function unpackLink(value,index) {
+  if (value === null || value === '') return exampleLinks[index];
+  if (value[0] === '?' || value[0] === '#') return exampleLinks[index] + value;
+  if (value[0] === 'm') return merchantRoot + value.slice(1);
+  if (value[0] === 'b') return bclRoot + value.slice(1);
+  if (value[0] === 'u') return value.slice(1);
+  return '';
+}
+
 
 function validateLink(value) {
   if (typeof value !== 'string' || value.length > 1500 || /\s/.test(value)) return false;
@@ -178,9 +201,11 @@ if (builderMode) {
   builder.hidden = false;
   document.querySelector('#builder-entry').hidden = true;
   document.title = 'Bina Kedai Affiliate | EDU KIDZ GENIUS HEROES';
-} else if (shared.has('kedai')) {
-  const name = (shared.get('kedai') || '').trim();
-  const links = fields.map(field => shared.get(field));
+} else if (ownerMode || shared.has('kedai') || shared.has('k')) {
+  const compact = shared.has('k');
+  const name = (compact ? shared.get('k') : shared.get('kedai') || (ownerMode ? ownerName : '')).trim();
+  const links = compact ? compactFields.map((field,index) => unpackLink(shared.get(field),index))
+    : shared.has('kedai') ? fields.map(field => shared.get(field)) : exampleLinks;
   if (!name || name.length > 64 || !links.every(validateLink)) {
     hideStore();
     document.querySelector('#shop-error').hidden = false;
@@ -208,10 +233,18 @@ shopForm.addEventListener('submit', event => {
   }
   const url = new URL(location.href);
   url.search = '';
-  const data = new URLSearchParams();
-  data.set('kedai',name);
-  fields.forEach((field,index) => data.set(field,links[index]));
-  url.hash = data.toString();
+  if (name === ownerName && links.every((link,index) => link === exampleLinks[index])) {
+    url.searchParams.set('owner','1');
+    url.hash = '';
+  } else {
+    const data = new URLSearchParams();
+    data.set('k',name);
+    links.forEach((link,index) => {
+      const packed = packLink(link,index);
+      if (packed) data.set(compactFields[index],packed);
+    });
+    url.hash = data.toString();
+  }
   shopUrl.value = url.href;
   document.querySelector('#open-shop').href = url.href;
   errorText.hidden = true;
@@ -223,7 +256,7 @@ shopForm.addEventListener('input', () => {
   shopResult.hidden = true;
 });
 document.querySelector('#fill-example').addEventListener('click', () => {
-  if (!shopForm.elements.namedItem('name').value.trim()) shopForm.elements.namedItem('name').value = 'Kedai Contoh EDU KIDZ';
+  if (!shopForm.elements.namedItem('name').value.trim()) shopForm.elements.namedItem('name').value = ownerName;
   fields.forEach((field,index) => { if (!shopForm.elements.namedItem(field).value.trim()) shopForm.elements.namedItem(field).value = exampleLinks[index]; });
   errorText.hidden = true;
   shopResult.hidden = true;
