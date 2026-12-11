@@ -15,17 +15,40 @@
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:#161933;border:1px solid color-mix(in srgb,var(--accent) 34%,#2d3054);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 15px 40px #0004}.visual{position:relative;min-height:210px;aspect-ratio:2.6;overflow:hidden;background:radial-gradient(ellipse at 72% 40%,color-mix(in srgb,var(--accent) 38%,#17172c),#151733 74%)}.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.visual.aim img,.visual.mira img{object-position:center 30%}.visual.game img{object-fit:contain}.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101127b0,transparent 55%);pointer-events:none}.age{position:absolute;z-index:1;left:14px;bottom:13px;background:var(--accent);border-radius:999px;color:#15162a;padding:4px 10px;font-weight:900;font-size:.79rem;letter-spacing:.025em}.body{padding:18px;display:flex;flex:1;flex-direction:column}.body h3{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.03em;line-height:1.12;margin:0 0 7px}.body p{color:var(--muted);margin:0 0 17px}.actions{margin-top:auto}.actions .secondary{color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 58%,#101128)}
 footer{color:var(--muted);font-size:.85rem;padding:18px 0;border-top:1px solid var(--line)}
 @media(max-width:670px){.wrap{width:calc(100% - 28px)}.hero{min-height:unset}.hero:before{background:linear-gradient(90deg,#080a21f5,#10102ca0),linear-gradient(0deg,#0a0c20,transparent 32%)}.hero-copy{padding-bottom:62px}.top a{font-size:.82rem}.brand{font-size:.70rem}.brand img{width:42px;height:42px}.grid{grid-template-columns:1fr}.visual{min-height:170px}.catalog{padding-bottom:30px}}
+
+.spotlight{width:min(1160px,calc(100% - 36px));margin:-48px auto 38px;position:relative;z-index:2;border:1px solid #ffffff45;border-radius:25px;overflow:hidden;background:#111530;box-shadow:0 24px 75px #02030ba0}
+.spotlight[hidden]{display:none}.spotlight nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0d112a;border-bottom:1px solid #ffffff27;padding:9px;gap:7px}
+.world-choice{appearance:none;min-height:54px;padding:8px 9px;border:1px solid transparent;border-radius:13px;background:#181d3a;color:var(--ink);font-weight:800;cursor:pointer;text-align:center;line-height:1.18}.world-choice:hover{border-color:#fff6}.world-choice[aria-pressed="true"]{color:#15142a;background:var(--world-accent);box-shadow:0 0 22px color-mix(in srgb,var(--world-accent) 45%,transparent)}
+.world-scene{--world-accent:#ffd579;position:relative;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:20px;padding:clamp(16px,4vw,32px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 85% 25%,color-mix(in srgb,var(--world-accent) 23%,transparent),transparent 72%),#111530}
+.world-scene .visual-demo{height:288px;width:100%;object-fit:cover;object-position:center 31%;border:1px solid #ffffff45;border-radius:16px;background:#0c1026;box-shadow:0 18px 35px #06071080}.world-scene[data-current="3"] .visual-demo{object-fit:contain}
+.world-scene h2{font-size:clamp(1.72rem,5vw,3.35rem);margin:4px 0 9px;line-height:1.03;letter-spacing:-.04em}.world-scene .world-age{font-size:.82rem;letter-spacing:.04em;font-weight:900;color:var(--world-accent);margin:0}.world-scene p{color:#f0edf9;margin:0 0 16px;max-width:43ch}.world-scene .btn:not(.secondary){background:var(--world-accent)}.world-scene.is-switching .visual-demo,.world-scene.is-switching .world-copy{animation:world-in .32s ease-out both}@keyframes world-in{from{opacity:.44;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.catalog{margin-top:0}.catalog[hidden]{display:none}.hero-copy{padding-bottom:94px}
+@media(max-width:670px){.spotlight{width:calc(100% - 28px);margin:-41px auto 29px;border-radius:19px}.spotlight nav{grid-template-columns:repeat(2,minmax(0,1fr))}.world-choice{min-height:44px;font-size:.86rem}.world-scene{grid-template-columns:1fr;gap:14px}.world-scene .visual-demo{height:clamp(148px,48vw,250px);grid-row:1}.hero-copy{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){.world-scene.is-switching .visual-demo,.world-scene.is-switching .world-copy{animation:none}}
 </style></head>
 <body>
 <header class="hero"><div class="wrap"><div class="top"><div class="brand"><img src="https://platform-bcl.bsb-cdn.com/media/2026/11/inline-image-Cmidgg1E-6b0ccfd05c373.webp" width="54" height="54" alt="">EDU KIDZ GENIUS HEROES</div><a href="#pilih">Lihat koleksi ↓</a></div>
-<div class="hero-copy"><h1>Hari ini, anak nak<br><span>main misi apa?</span></h1><p>Bina robot, terokai mini games atau cabar diri dengan Matematik. Pilih permainan yang sesuai dengan umur dan tahun sekolah anak.</p><div class="hero-actions"><a class="btn" href="#pilih">Pilih permainan ↓</a><a class="btn secondary" href="https://aimanedubiz.github.io/EDU-KIDZ-/misi-nombor-percuma.html" target="_blank" rel="noopener">Cuba Misi Nombor</a></div></div></div></header>
-<main class="catalog wrap" id="pilih"><div class="catalog-head"><h2>Pilih ikut peringkat anak</h2><div class="filters" role="group" aria-label="Tapis permainan" hidden><button type="button" data-filter="semua" aria-pressed="true">Semua</button><button type="button" data-filter="kecil" aria-pressed="false">Umur 4–7</button><button type="button" data-filter="sekolah" aria-pressed="false">Tahun 1–6</button></div></div>
+<div class="hero-copy"><h1>Empat dunia.<br><span>Misi anak bermula di sini.</span></h1><p>Bina robot, terokai mini games atau cabar diri dengan Matematik. Pilih permainan yang sesuai dengan umur dan tahun sekolah anak.</p><div class="hero-actions"><a class="btn" href="#teroka">Teroka dunia permainan ↓</a><a class="btn secondary" href="https://aimanedubiz.github.io/EDU-KIDZ-/misi-nombor-percuma.html" target="_blank" rel="noopener">Cuba Misi Nombor</a></div></div></div></header>
+<main>
+<section class="spotlight" id="teroka" aria-label="Pratonton dunia permainan" hidden>
+<nav aria-label="Pilih produk untuk dipratonton">
+<button type="button" class="world-choice" data-world="0" style="--world-accent:#8af3cc" aria-pressed="false">Matematik BM</button>
+<button type="button" class="world-choice" data-world="1" style="--world-accent:#b4b7ff" aria-pressed="false">Matematik DLP</button>
+<button type="button" class="world-choice" data-world="2" style="--world-accent:#ffafdc" aria-pressed="false">Little Adventures</button>
+<button type="button" class="world-choice" data-world="3" style="--world-accent:#ffd579" aria-pressed="true">English Mastery</button>
+</nav>
+<div class="world-scene" data-current="3">
+<div class="world-copy" aria-live="polite"><p class="world-age"></p><h2></h2><p class="world-description"></p><div class="hero-actions"><a class="btn world-demo" target="_blank" rel="noopener">Cuba Percuma</a><a class="btn secondary world-sale">Lihat Pakej →</a></div></div>
+<img class="visual-demo" width="540" height="288" alt="">
+</div>
+</section>
+<section class="catalog wrap" id="pilih"><div class="catalog-head"><h2>Pilih ikut peringkat anak</h2><div class="filters" role="group" aria-label="Tapis permainan" hidden><button type="button" data-filter="semua" aria-pressed="true">Semua</button><button type="button" data-filter="kecil" aria-pressed="false">Umur 4–7</button><button type="button" data-filter="sekolah" aria-pressed="false">Tahun 1–6</button></div></div>
 <div class="grid">
 <article class="card" data-group="sekolah" style="--accent:#8af3cc"><div class="visual aim"><img src="https://aimanedubiz.github.io/EDU-KIDZ-/assets/math-heroes/aim.jpg" alt="" loading="lazy"><span class="age">TAHUN 1–6</span></div><div class="body"><h3>Matematik Edisi BM</h3><p>Kenal nombor, jawab cabaran Matematik dan berlatih mengikut topik sekolah.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/pilih-pakej-edu-kidz" aria-label="Lihat pakej Matematik Edisi BM">Lihat Pakej →</a><a class="btn secondary" href="https://aimanedubiz.github.io/EDU-KIDZ-/misi-nombor-percuma.html" target="_blank" rel="noopener" aria-label="Cuba sampel Matematik Edisi BM">Cuba Percuma</a></div></div></article>
 <article class="card" data-group="sekolah" style="--accent:#b4b7ff"><div class="visual mira"><img src="https://aimanedubiz.github.io/EDU-KIDZ-/assets/math-heroes/mira.jpg" alt="" loading="lazy"><span class="age">YEAR 1–6 · DLP</span></div><div class="body"><h3>Matematik English Edition</h3><p>Biasakan anak dengan istilah dan arahan Matematik dalam British English.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/edu-kidz-math-heroes-english-edition" aria-label="Lihat pakej Matematik English Edition">Lihat Pakej →</a></div></div></article>
 <article class="card" data-group="kecil" style="--accent:#ffafdc"><div class="visual scene"><img src="https://aimanedubiz.github.io/little-adventure-50-games-promotion/assets/scenes/balloon.webp" alt="" loading="lazy"><span class="age">UMUR 4–7 TAHUN</span></div><div class="body"><h3>Little Adventures</h3><p>Pilih daripada 50 mini games dalam Bahasa Melayu dan English.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/little-adventures-50-mini-games" aria-label="Lihat pakej Little Adventures">Lihat Pakej →</a><a class="btn secondary" href="https://aimanedubiz.github.io/little-adventure-50-games-promotion/" target="_blank" rel="noopener" aria-label="Cuba sampel Little Adventures">Cuba Percuma</a></div></div></article>
 <article class="card" data-group="kecil" style="--accent:#ffd579"><div class="visual game"><img src="https://aimanedubiz.github.io/edu-kidz-english-mastery-adventure-promotion/ema-robot-galeri.svg" alt="" loading="lazy"><span class="age">UMUR 4–7 TAHUN</span></div><div class="body"><h3>English Mastery Adventure</h3><p>Dengar arahan dalam English, bina BOLT dan terokai 30 misi.</p><div class="actions"><a class="btn" href="https://edukidzmathheroes.bcl.my/form/edu-kidz-english-mastery-adventure" aria-label="Lihat pakej English Mastery Adventure">Lihat Pakej →</a><a class="btn secondary" href="https://aimanedubiz.github.io/edu-kidz-english-mastery-adventure-promotion/" target="_blank" rel="noopener" aria-label="Cuba sampel English Mastery Adventure">Cuba Percuma</a></div></div></article>
-</div></main><footer><div class="wrap">owned by EDU KIDZ GENIUS HEROES</div></footer>
+</div></section></main><footer><div class="wrap">owned by EDU KIDZ GENIUS HEROES</div></footer>
 <script>
 const filters = document.querySelector('.filters');
 const cards = document.querySelectorAll('.card');
@@ -37,4 +60,41 @@ for (const choice of choices) {
     for (const card of cards) card.hidden = choice.dataset.filter !== 'semua' && card.dataset.group !== choice.dataset.filter;
   });
 }
+
+const spotlight = document.querySelector('.spotlight');
+const worldButtons = [...spotlight.querySelectorAll('.world-choice')];
+const scene = spotlight.querySelector('.world-scene');
+const demoLink = scene.querySelector('.world-demo');
+const saleLink = scene.querySelector('.world-sale');
+const visual = scene.querySelector('.visual-demo');
+
+function showWorld(index) {
+  const card = cards[index];
+  const product = card.querySelector('h3').textContent;
+  const demo = card.querySelector('.actions .secondary');
+  scene.dataset.current = String(index);
+  scene.style.setProperty('--world-accent', card.style.getPropertyValue('--accent'));
+  scene.querySelector('.world-age').textContent = card.querySelector('.age').textContent;
+  scene.querySelector('h2').textContent = product;
+  scene.querySelector('.world-description').textContent = card.querySelector('.body p').textContent;
+  visual.src = card.querySelector('img').src;
+  saleLink.href = card.querySelector('.actions a').href;
+  saleLink.setAttribute('aria-label', 'Lihat pakej ' + product);
+  demoLink.hidden = !demo;
+  if (demo) {
+    demoLink.href = demo.href;
+    demoLink.setAttribute('aria-label', 'Cuba sampel ' + product);
+  } else {
+    demoLink.removeAttribute('href');
+  }
+  for (const [i, button] of worldButtons.entries()) button.setAttribute('aria-pressed', String(i === index));
+  scene.classList.remove('is-switching');
+  requestAnimationFrame(() => scene.classList.add('is-switching'));
+}
+
+for (const [index, button] of worldButtons.entries()) {
+  button.addEventListener('click', () => showWorld(index));
+}
+showWorld(3);
+spotlight.hidden = false;
 </script></body></html>
